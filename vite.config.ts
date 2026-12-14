@@ -1,17 +1,15 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
-import {defineConfig} from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
 
-export default defineConfig(() => { import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
-  base: './',
-  plugins: [react()],
-});
+export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
